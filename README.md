@@ -23,12 +23,16 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Production Build & Server
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
+
+### Optional Password Protection
+
+Copy `.env.example` to `.env` and set `APP_PASSWORD` and `SESSION_SECRET` to protect the app behind a session-cookie login screen when served via `npm start`. Leave `APP_PASSWORD` empty to disable authentication.
 
 ## Disclaimer
 

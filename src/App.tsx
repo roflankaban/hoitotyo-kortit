@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppTab, CategoryId, LangMode, UiLang } from './types/cards';
 import { ALL_CARDS } from './data/allCards';
 import { getUiStrings } from './data/uiStrings';
@@ -14,6 +14,32 @@ export const App: React.FC = () => {
   const [uiLang, setUiLang] = useState<UiLang>('uk');
   const [launchCategory, setLaunchCategory] = useState<CategoryId | 'all'>('all');
   const [missedDeckIds, setMissedDeckIds] = useState<string[] | null>(null);
+  const [authEnabled, setAuthEnabled] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth-status')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.authEnabled === 'boolean') {
+          setAuthEnabled(data.authEnabled);
+        }
+      })
+      .catch(() => {
+        // Ignore in dev mode when running without server.mjs
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/logout', { method: 'POST' });
+    } finally {
+      window.location.href = '/login';
+    }
+  };
 
   const {
     progress,
@@ -61,6 +87,8 @@ export const App: React.FC = () => {
         onUiLangToggle={() => setUiLang((l) => (l === 'uk' ? 'fi' : 'uk'))}
         mastered={overall.mastered}
         total={overall.total}
+        authEnabled={authEnabled}
+        onLogout={handleLogout}
       />
 
       <main className="main-container">

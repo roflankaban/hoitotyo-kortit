@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Layers, Trophy, Stethoscope } from 'lucide-react';
+import { BookOpen, Layers, Trophy, Stethoscope, LogOut } from 'lucide-react';
 import { AppTab, LangMode, UiLang } from '../types/cards';
 import { getUiStrings } from '../data/uiStrings';
 
@@ -12,6 +12,8 @@ interface NavbarProps {
   onUiLangToggle: () => void;
   mastered: number;
   total: number;
+  authEnabled?: boolean;
+  onLogout?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -23,6 +25,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onUiLangToggle,
   mastered,
   total,
+  authEnabled = false,
+  onLogout,
 }) => {
   const s = getUiStrings(uiLang);
   const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
@@ -102,6 +106,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               {mastered}/{total}
             </span>
           </div>
+
+          {authEnabled && onLogout && (
+            <button
+              type="button"
+              className="logout-btn"
+              onClick={onLogout}
+              title={s.logout}
+              aria-label={s.logout}
+            >
+              <LogOut size={16} />
+            </button>
+          )}
         </div>
       </div>
     </header>

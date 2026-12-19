@@ -103,6 +103,7 @@ export const UI_STRINGS = {
     printCard: 'Друк',
     closeModal: 'Закрити',
     sourceNote: 'Hoitotyö Korteissa • Навчальні картки для самопідготовки',
+    logout: 'Вийти',
   },
   fi: {
     brandSubtitle: 'Visuaaliset oppimiskortit',
@@ -202,6 +203,7 @@ export const UI_STRINGS = {
     printCard: 'Tulosta',
     closeModal: 'Sulje',
     sourceNote: 'Hoitotyö Korteissa • Itseopiskelumateriaali',
+    logout: 'Kirjaudu ulos',
   },
 } as const;
 
