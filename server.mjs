@@ -606,6 +606,17 @@ const server = http.createServer(async (req, res) => {
   serveStaticFile(res, pathname);
 });
 
+server.on('error', (err) => {
+  if (err && err.code === 'EADDRINUSE') {
+    console.error(
+      `Port ${PORT} on ${HOST} is already in use (server may already be running).`
+    );
+  } else {
+    console.error('Server error:', err);
+  }
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   console.log(
     `Hoitotyo Kortit server listening on http://${HOST}:${PORT} (auth: ${APP_PASSWORD ? 'enabled' : 'disabled'})`
